@@ -1,0 +1,69 @@
+Task: HTTP(S) Load Balancer + Cloud Armor
+🔹 PART 1: Prerequisite (Backend)
+
+👉 You usually already have a Managed Instance Group (MIG) from previous step.
+
+✔️ If not, quickly create one using your template (web-template)
+
+🔹 PART 2: Create HTTP Load Balancer
+Go to ☰ Menu → Network services → Load balancing
+Click Create Load Balancer
+Choose:
+HTTP(S) Load Balancing
+Click Start configuration
+Select: From Internet to my VMs
+Click Continue
+🔸 Configure Backend
+Click Backend configuration → Create backend service
+Name: web-backend
+Backend type: Instance group
+Instance group: select your web-mig
+Port: 80
+
+👉 Click Done
+
+🔸 Configure Frontend
+Protocol: HTTP
+Port: 80
+Leave IP as Ephemeral
+
+👉 Click Create
+
+⏳ Wait 2–3 minutes
+
+🔹 PART 3: Create Cloud Armor Policy
+Go to ☰ Menu → Network security → Cloud Armor
+Click Create Policy
+Fill:
+Name: security-policy
+Default rule: keep Allow
+🔸 Add Rule (IMPORTANT)
+
+Click Add rule:
+
+Condition: IP-based rule
+Example:
+Deny traffic from specific IP OR
+Allow only your IP (lab safe)
+
+👉 Set:
+
+Action: Deny (403)
+
+Click Save
+
+🔹 PART 4: Attach Cloud Armor to Backend
+Go back to Load balancing
+Open your load balancer
+Edit Backend service
+Find Security policy
+Select:
+👉 security-policy
+
+👉 Save
+
+🔹 PART 5: Verify
+Open Load Balancer External IP
+You should see your website
+
+✔️ If rule applied → blocked IPs won’t access
